@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtClass - Booking</title>
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+<body>
+
+    <div class="booking-layout">
+
+        <aside class="sidebar">
+            <h2 class="logo">ArtClass<span>.</span></h2>
+
+            <nav>
+                <a href="index.html" data-i18n="home">Home</a>
+                <a href="courses.html" data-i18n="courses">Courses</a>
+                <a href="booking.html" class="active" data-i18n="booking">Booking</a>
+                <a href="my-bookings.html" target="_self" data-i18n="myBookings">My Bookings</a>
+                <a href="about.html" data-i18n="about">About Us</a>
+                <a href="contact.html" data-i18n="contact">Contact Us</a>
+                <a href="login.html" data-i18n="login">Login / Register</a>
+            </nav>
+
+            <button id="languageBtn" class="language-btn">
+                🌐 <span id="languageText">AR | EN</span>
+            </button>
+        </aside>
+
+        <main class="booking-container">
+
+            <h1 id="pageTitle">Book Your Class</h1>
+
+            <p id="pageDescription">
+                Choose your favorite drawing type and start your journey!
+            </p>
+
+            <form id="bookingForm">
+
+                <div class="courses-grid">
+
+                    <label class="course-card">
+                        <input type="radio" name="course" value="Pencil Drawing" required>
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500" alt="Pencil Drawing">
+                        <span>Pencil Drawing</span>
+                        <strong class="course-price">900 EGP</strong>
+                    </label>
+
+                    <label class="course-card">
+                        <input type="radio" name="course" value="Watercolor">
+                        <img src="https://i.etsystatic.com/44867985/r/il/cc3ac3/6783597162/il_fullxfull.6783597162_lxtq.jpg" alt="Watercolor">
+                        <span>Watercolor</span>
+<strong class="course-price">1000 EGP</strong>
+                    </label>
+
+                    <label class="course-card">
+                        <input type="radio" name="course" value="Oil Painting">
+                        <img src="https://rangfira.com/images/originals/original-5.jpg" alt="Oil Painting">
+                        <span>Oil Painting</span>
+<strong class="course-price">1400 EGP</strong>
+                    </label>
+
+                    <label class="course-card">
+                        <input type="radio" name="course" value="Acrylic Painting">
+                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=500" alt="Acrylic Painting">
+                        <span>Acrylic Painting</span>
+                        <strong class="course-price">1100 EGP</strong>
+                    </label>
+
+                    <label class="course-card">
+                        <input type="radio" name="course" value="Anime Drawing">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500" alt="Anime Drawing">
+                        <span>Anime Drawing</span>
+                        <strong class="course-price">1000 EGP</strong>
+                    </label>
+
+                    <label class="course-card">
+                        <input type="radio" name="course" value="Digital Art">
+                        <img src="https://images.unsplash.com/photo-1561736778-92e52a7769ef?w=500" alt="Digital Art">
+                        <span>Digital Art</span>
+                        <strong class="course-price">1200 EGP</strong>
+                    </label>
+
+                </div>
+
+                <button type="button" id="nextStepBtn" disabled>
+                    Next Step →
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </main>
+    </div>
+
+    <script src="booking.js"></script>
+</body>
+</html>

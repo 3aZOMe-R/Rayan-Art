@@ -1,0 +1,686 @@
+
+/* ===== General ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #8b35e8;
+    --primary-dark: #35106f;
+    --primary-light: #f0e5ff;
+    --background: #eadbff;
+    --white: #ffffff;
+    --text: #30283b;
+    --muted: #5b4d70;
+    --border: #eee5f7;
+    --shadow: 0 5px 20px rgba(75, 45, 110, 0.08);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #eadbff, #d9b8ff);
+    color: var(--text);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 250px;
+    background: #190b43;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #c49be8;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 15px;
+    color: #d5c6eb;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(90deg, #9635ed, #b44cf5);
+    color: var(--white);
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    font-weight: bold;
+}
+
+.nav-link span:first-child {
+    font-size: 19px;
+}
+
+.language-btn {
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid #a98acb;
+    background: transparent;
+    border-radius: 10px;
+    color: var(--white);
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.language-btn:hover {
+    background: #35106f;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 25px;
+    background: linear-gradient(110deg, #ffffff, #eee0ff);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.welcome-small {
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.dashboard-header h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.dashboard-header p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.header-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+}
+
+/* ===== Student Profile ===== */
+.student-profile {
+    background: var(--white);
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+}
+
+.profile-info h3,
+.student-profile h3 {
+    margin-bottom: 7px;
+}
+
+.student-profile p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.student-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e7f7ed;
+    color: #27834a;
+    font-size: 12px;
+}
+
+/* ===== Statistics ===== */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 20px 17px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: 0.3s;
+}
+
+.stat-card:hover,
+.course-card:hover,
+.achievement-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-light);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    color: var(--primary-dark);
+    font-size: 25px;
+}
+
+/* ===== Sections ===== */
+.dashboard-section {
+    margin-bottom: 22px;
+    background: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h3 {
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===== Courses ===== */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.course-card {
+    background: var(--white);
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.course-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--primary-light);
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+
+.course-card h4 {
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+}
+
+.course-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #eee5f7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar div {
+    height: 100%;
+    background: linear-gradient(90deg, #8734e5, #bd61f5);
+    border-radius: 10px;
+}
+
+/* ===== Tables ===== */
+.table-container {
+    background: var(--white);
+    border-radius: 13px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 17px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    color: var(--primary-dark);
+    background: #faf8fc;
+}
+
+td {
+    color: var(--text);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== Student Tasks Table ===== */
+
+#tasks {
+    background: var(--white);
+    padding: 23px;
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+#tasks .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+#tasks .section-heading h3 {
+    color: var(--primary-dark);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+#tasks .section-heading span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#tasks .table-container {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(75, 45, 110, 0.05);
+    overflow-x: auto;
+}
+
+#tasks table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+#tasks thead {
+    background: #faf7fd;
+}
+
+#tasks th {
+    padding: 20px 15px;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    background: #faf7fd;
+    border-bottom: 1px solid #eadff7;
+    white-space: nowrap;
+}
+
+#tasks td {
+    padding: 19px 15px;
+    color: #35204e;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid #eee5f7;
+}
+
+#tasks tbody tr {
+    transition: background 0.3s ease;
+}
+
+#tasks tbody tr:hover {
+    background: #fcfaff;
+}
+
+#tasks tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== Task Status ===== */
+
+#tasks .status {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#tasks .status.pending {
+    background: #fff1dc;
+    color: #d18a28;
+}
+
+#tasks .status.completed {
+    background: #e5f7ec;
+    color: #26945a;
+}
+
+/* ===== Task Upload ===== */
+
+.task-upload {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-file-input {
+    max-width: 190px;
+    font-size: 13px;
+    color: #62556e;
+    cursor: pointer;
+}
+
+.task-file-input::file-selector-button {
+    background: #f1e7ff;
+    color: var(--primary-dark);
+    border: 1px solid #dfc9fa;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-left: 7px;
+    transition: 0.3s;
+}
+
+.task-file-input::file-selector-button:hover {
+    background: #e4d0ff;
+}
+
+/* ===== Submit Task Button ===== */
+
+.submit-task-btn {
+    background: linear-gradient(110deg, #8b35e8, #a34bea);
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.submit-task-btn:hover {
+    background: linear-gradient(110deg, #6420b5, #8432d1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(100, 39, 181, 0.2);
+}
+
+/* ===== Submitted Text ===== */
+
+.submission-done {
+    display: inline-block;
+    color: #26945a;
+    background: #e5f7ec;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ===== Empty Tasks ===== */
+
+#tasks .empty-tasks {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ===== Status ===== */
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.status.pending {
+    background: #fff4df;
+    color: #a56c0b;
+}
+
+.status.completed {
+    background: #e7f7ed;
+    color: #27834a;
+}
+
+/* ===== Achievements ===== */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.achievement-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.achievement-card span {
+    font-size: 35px;
+}
+
+.achievement-card h4 {
+    margin: 13px 0 8px;
+    color: var(--primary-dark);
+}
+
+.achievement-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ===== Footer ===== */
+.dashboard-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* ===== Arabic Direction ===== */
+html[dir="rtl"] .main-content {
+    text-align: right;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+    text-align: right;
+}
+
+/* Keep Tasks Table Centered */
+html[dir="rtl"] #tasks th,
+html[dir="rtl"] #tasks td {
+    text-align: center;
+}
+
+html[dir="rtl"] .nav-link:hover,
+html[dir="rtl"] .nav-link.active {
+    transform: translateX(-3px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .language-btn {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .stats-container,
+    .courses-grid,
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #tasks {
+        padding: 15px;
+    }
+
+    #tasks .table-container {
+        padding: 10px;
+    }
+
+    #tasks table {
+        min-width: 750px;
+    }
+
+    #tasks th,
+    #tasks td {
+        padding: 14px 10px;
+    }
+
+    .task-upload {
+        flex-direction: column;
+    }
+}

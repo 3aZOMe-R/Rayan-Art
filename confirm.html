@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtClass - Confirm Booking</title>
+    <link rel="stylesheet" href="confirm.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+
+<body>
+    <div class="confirm-container">
+        <div class="confirm-card">
+
+            <button type="button" id="languageBtn">
+                🌐 <span id="languageText">AR | EN</span>
+            </button>
+
+            <a href="index.html" id="homeBtn" class="home-btn">
+                   ← Back to Home        </a>
+        
+            <h1 id="pageTitle">Confirm Your Booking</h1>
+
+            <p id="pageDescription">
+                Please review your course details and enter your information.
+            </p>
+
+            <div class="booking-summary">
+                <h2 id="summaryTitle">Your Course</h2>
+
+                <p>
+                    <strong id="courseLabel">Course:</strong>
+                    <span id="courseName">Loading...</span>
+                </p>
+
+                <p>
+                    <strong id="priceLabel">Amount:</strong>
+                    <span id="coursePrice">Loading...</span>
+                </p>
+            </div>
+
+            <form id="confirmForm">
+
+                <label for="customerName" id="nameLabel">Full Name</label>
+                <input type="text" id="customerName"
+                    placeholder="Enter your full name" required>
+
+                <label for="customerPhone" id="phoneLabel">Phone Number</label>
+                <input type="tel" id="customerPhone"
+                    placeholder="Enter your phone number" required>
+
+                <label for="customerEmail" id="emailLabel">Email Address</label>
+                <input type="email" id="customerEmail"
+                    placeholder="Enter your email" required>
+
+                <label for="paymentMethod" id="paymentLabel">Payment Method</label>
+
+                <select id="paymentMethod" required>
+                    <option value="" id="paymentPlaceholder">
+                        Select Payment Method
+                    </option>
+                    <option value="Cash" id="cashOption">Cash</option>
+                    <option value="Bank Transfer" id="bankOption">
+                        Bank Transfer
+                    </option>
+                    <option value="Electronic Wallet" id="walletOption">
+                        Electronic Wallet
+                    </option>
+                </select>
+
+                <!-- Bank Account Details -->
+                <div id="bankDetails" class="payment-details" hidden>
+                    <h3 id="bankTitle">Bank Account Details</h3>
+                    <p id="bankAccountInfo">
+                        Bank account details will appear here.
+                    </p>
+                </div>
+
+                <!-- Wallet Details -->
+                <div id="walletDetails" class="payment-details" hidden>
+                    <h3 id="walletTitle">Wallet Number</h3>
+                    <p id="walletNumber">Wallet number will appear here.</p>
+                </div>
+
+                <!-- Payment Screenshot -->
+                <div id="proofDetails" class="payment-details" hidden>
+
+                    <label for="paymentProof" id="proofLabel">
+                        Upload Transfer Screenshot
+                    </label>
+
+                    <input
+                        type="file"
+                        id="paymentProof"
+                        accept="image/*"
+                    >
+
+                    <small id="proofHint">
+                        Upload a clear image of your transfer receipt.
+                    </small>
+
+                </div>
+
+                <label for="paymentDate" id="dateLabel">Payment Date</label>
+                <input type="date" id="paymentDate" required readonly>
+
+                <button type="submit" id="confirmBtn">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <script src="confirm.js"></script>
+</body>
+</html>

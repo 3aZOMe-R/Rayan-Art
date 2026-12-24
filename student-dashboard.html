@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtClass | Student Dashboard</title>
+    <link rel="stylesheet" href="student-dashboard.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">ArtClass<span>.</span></div>
+
+        <nav class="sidebar-nav">
+            <a href="student-dashboard.html" class="nav-link active" data-en="Dashboard" data-ar="لوحة الطالب">
+                <span>🏠</span><span>Dashboard</span>
+            </a>
+            <a href="#courses" class="nav-link" data-en="My Courses" data-ar="كورساتي">
+                <span>🎨</span><span>My Courses</span>
+            </a>
+            <a href="#tasks" class="nav-link" data-en="My Tasks" data-ar="التكليفات">
+                <span>📝</span><span>My Tasks</span>
+            </a>
+            <a href="#achievements" class="nav-link" data-en="Achievements" data-ar="إنجازاتي">
+                <span>🏆</span><span>Achievements</span>
+            </a>
+            <a href="#sessions" class="nav-link" data-en="My Sessions" data-ar="حصصي">
+                <span>📅</span><span>My Sessions</span>
+            </a>
+           
+            <a href="courses.html" class="nav-link" data-en="Courses" data-ar="الكورسات">
+                <span>🎨</span><span>Courses</span>
+            </a>
+            <a href="booking.html" class="nav-link" data-en="Book a Course" data-ar="احجز كورس">
+                <span>➕</span><span>Book a Course</span>
+            </a>
+            <a href="my-bookings.html" class="nav-link" data-en="My Bookings" data-ar="حجوزاتي">
+                <span>📚</span><span>My Bookings</span>
+            </a>
+        </nav>
+
+        <button id="languageBtn" class="language-btn">🌐 AR | EN</button>
+        <button id="logoutBtn" class="language-btn sidebar-btn-secondary" type="button">🚪 Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-small" data-en="Welcome back 👋" data-ar="مرحباً بعودتك 👋">Welcome back 👋</p>
+                <h1 data-en="Student Dashboard" data-ar="لوحة تحكم الطالب">Student Dashboard</h1>
+                <p data-en="Track your courses, tasks and artistic progress."
+                   data-ar="تابع كورساتك وتكليفاتك الفنية وتطور مستواك.">
+                    Track your courses, tasks and artistic progress.
+                </p>
+            </div>
+            <div class="header-icon">🎨</div>
+        </header>
+
+        <section class="student-profile">
+            <div class="profile-avatar">👨‍🎨</div>
+            <div>
+                <h3 id="studentName">Ahmed Mohamed</h3>
+                <p data-en="ArtClass Student" data-ar="طالب في ArtClass">ArtClass Student</p>
+                <span class="student-status" data-en="Active Student" data-ar="طالب نشط">Active Student</span>
+            </div>
+        </section>
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">🎨</div>
+                <div>
+                    <p data-en="Enrolled Courses" data-ar="الكورسات المشترك بها">Enrolled Courses</p>
+                    <h2>3</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <p data-en="Total Sessions" data-ar="إجمالي الحصص">Total Sessions</p>
+                    <h2>12</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div>
+                    <p data-en="Pending Tasks" data-ar="التكليفات المطلوبة">Pending Tasks</p>
+                    <h2>4</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div>
+                    <p data-en="Achievements" data-ar="الإنجازات">Achievements</p>
+                    <h2>5</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="courses">
+            <div class="section-heading">
+                <h3 data-en="My Courses" data-ar="كورساتي">My Courses</h3>
+                <span data-en="Courses you are enrolled in" data-ar="الكورسات التي اشتركت بها">
+                    Courses you are enrolled in
+                </span>
+            </div>
+
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon">✏️</div>
+                    <h4>Pencil Drawing</h4>
+                    <p data-en="Pencil drawing course" data-ar="الرسم بالقلم الرصاص">Pencil drawing course</p>
+                    <div class="progress-info"><span data-en="Progress" data-ar="التقدم">Progress</span><span>75%</span></div>
+                    <div class="progress-bar"><div style="width:75%"></div></div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🎨</div>
+                    <h4>Watercolor</h4>
+                    <p data-en="Watercolor painting" data-ar="الرسم بالألوان المائية">Watercolor painting</p>
+                    <div class="progress-info"><span data-en="Progress" data-ar="التقدم">Progress</span><span>60%</span></div>
+                    <div class="progress-bar"><div style="width:60%"></div></div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🖌️</div>
+                    <h4>Digital Art</h4>
+                    <p data-en="Digital drawing course" data-ar="الرسم الرقمي">Digital drawing course</p>
+                    <div class="progress-info"><span data-en="Progress" data-ar="التقدم">Progress</span><span>40%</span></div>
+                    <div class="progress-bar"><div style="width:40%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="tasks">
+            <div class="section-heading">
+                <h3 data-en="My Tasks" data-ar="التكليفات الفنية">My Tasks</h3>
+                <span data-en="Your assigned art tasks" data-ar="المهام الفنية المطلوبة منك">Your assigned art tasks</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-en="Task" data-ar="التكليف">Task</th>
+                            <th data-en="Course" data-ar="الكورس">Course</th>
+                            <th data-en="Due Date" data-ar="تاريخ التسليم">Due Date</th>
+                            <th data-en="Status" data-ar="الحالة">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-en="Still Life Drawing" data-ar="رسم طبيعة صامتة">Still Life Drawing</td>
+                            <td>Pencil Drawing</td>
+                            <td>Dec 5, 2026</td>
+                            <td><span class="status pending" data-en="In Progress" data-ar="قيد التنفيذ">In Progress</span></td>
+                        </tr>
+                        <tr>
+                            <td data-en="Watercolor Painting" data-ar="لوحة ألوان مائية">Watercolor Painting</td>
+                            <td>Watercolor</td>
+                            <td>Dec 8, 2026</td>
+                            <td><span class="status completed" data-en="Submitted" data-ar="تم التسليم">Submitted</span></td>
+                        </tr>
+                        <tr>
+                            <td data-en="Character Design" data-ar="تصميم شخصية">Character Design</td>
+                            <td>Digital Art</td>
+                            <td>Dec 12, 2026</td>
+                            <td><span class="status pending" data-en="In Progress" data-ar="قيد التنفيذ">In Progress</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="sessions">
+            <div class="section-heading">
+                <h3 data-en="Upcoming Sessions" data-ar="الحصص القادمة">Upcoming Sessions</h3>
+                <span data-en="Your next lessons" data-ar="مواعيد دروسك القادمة">Your next lessons</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-en="Course" data-ar="الكورس">Course</th>
+                            <th data-en="Teacher" data-ar="المدرس">Teacher</th>
+                            <th data-en="Date" data-ar="التاريخ">Date</th>
+                            <th data-en="Time" data-ar="الوقت">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pencil Drawing</td>
+                            <td>Mr. Ahmed</td>
+                            <td>Dec 2, 2026</td>
+                            <td>4:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Watercolor</td>
+                            <td>Ms. Sara</td>
+                            <td>Dec 4, 2026</td>
+                            <td>6:00 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="achievements">
+            <div class="section-heading">
+                <h3 data-en="My Achievements" data-ar="إنجازاتي">My Achievements</h3>
+                <span data-en="Your artistic milestones" data-ar="إنجازاتك في رحلة تعلم الرسم">Your artistic milestones</span>
+            </div>
+
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <span>🌟</span>
+                    <h4 data-en="First Course" data-ar="أول كورس">First Course</h4>
+                    <p data-en="Completed your first course" data-ar="أكملت أول كورس لك">Completed your first course</p>
+                </div>
+                <div class="achievement-card">
+                    <span>🎨</span>
+                    <h4 data-en="Creative Artist" data-ar="فنان مبدع">Creative Artist</h4>
+                    <p data-en="Submitted 5 art tasks" data-ar="قدمت 5 تكليفات فنية">Submitted 5 art tasks</p>
+                </div>
+                <div class="achievement-card">
+                    <span>🏅</span>
+                    <h4 data-en="Dedicated Student" data-ar="طالب مجتهد">Dedicated Student</h4>
+                    <p data-en="Attended 10 sessions" data-ar="حضرت 10 حصص">Attended 10 sessions</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 ArtClass. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="student-dashboard.js"></script>
+</body>
+</html>

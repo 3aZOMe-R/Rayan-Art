@@ -1,0 +1,498 @@
+/* =========================================================
+   ArtClass — Unified Layout, Typography & Spacing System
+   Preserves the original purple palette and all icons/emojis.
+   ========================================================= */
+
+:root {
+    --ac-primary: #8b35e8;
+    --ac-primary-dark: #35106f;
+    --ac-primary-soft: #f0e5ff;
+    --ac-ink: #241044;
+    --ac-muted: #5b4d70;         /* Accessible purple-slate muted text (WCAG AA+) */
+    --ac-surface: #fffaff;
+    --ac-border: rgba(139, 53, 232, 0.18);
+    --ac-danger: #c0392b;
+    --ac-danger-bg: #fdeaea;
+    --ac-shadow-sm: 0 2px 8px rgba(35, 12, 76, 0.08);
+    --ac-shadow-md: 0 8px 22px rgba(35, 12, 76, 0.12);
+    --ac-sidebar-w: 240px;
+    --ac-pad-desktop: 32px;
+    --ac-pad-mobile: 16px;
+    --ac-r-sm: 8px;
+    --ac-r-md: 12px;
+    --ac-r-lg: 18px;
+    --ac-r-pill: 999px;
+    --ac-font: "Segoe UI", Tahoma, Arial, sans-serif;
+    --ac-ease: 180ms ease;
+}
+
+/* ===== Base Typography & Box Model ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--ac-font);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Consistent modular heading scale (zero negative tracking on Arabic) */
+.main-content h1,
+.booking-container h1,
+.details-container h1,
+.confirm-container h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.main-content h2,
+.booking-container h2,
+.details-container h2,
+.confirm-container h2 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    line-height: 1.3;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .small-title,
+html[dir="rtl"] .section-label {
+    letter-spacing: 0 !important;
+}
+
+/* ===== Unified Sidebar Rail (240px across all pages) ===== */
+.sidebar {
+    width: var(--ac-sidebar-w);
+    box-shadow: 2px 0 18px rgba(15, 5, 42, 0.14);
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 26px 18px;
+}
+
+.sidebar .logo,
+.logo {
+    direction: ltr;
+    unicode-bidi: isolate;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+}
+
+/* Keep dashboard sidebars pinned to viewport height so Logout & Language stay visible */
+.dashboard-container > .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar nav a,
+.sidebar .nav-link {
+    border-radius: var(--ac-r-md);
+    transition: background var(--ac-ease), color var(--ac-ease), transform var(--ac-ease);
+}
+
+html[dir="ltr"] .sidebar {
+    left: 0;
+    right: auto;
+}
+
+html[dir="rtl"] .sidebar {
+    right: 0;
+    left: auto;
+}
+
+/* Fix directional hover nudge consistently in LTR & RTL */
+html[dir="ltr"] .sidebar nav a:hover,
+html[dir="ltr"] .sidebar .nav-link:hover,
+html[dir="ltr"] .sidebar .nav-link.active {
+    transform: translateX(3px);
+}
+
+html[dir="rtl"] .sidebar nav a:hover,
+html[dir="rtl"] .sidebar .nav-link:hover,
+html[dir="rtl"] .sidebar .nav-link.active {
+    transform: translateX(-3px);
+}
+
+/* Align main content offset to unified 240px fixed sidebar */
+.main-content,
+.booking-container {
+    min-width: 0;
+    padding: var(--ac-pad-desktop);
+}
+
+body:not(:has(.dashboard-container)) .sidebar ~ .main-content,
+.booking-layout .booking-container {
+    margin-inline-start: var(--ac-sidebar-w);
+    margin-inline-end: 0;
+}
+
+/* Teacher dashboard uses fixed sidebar inside .dashboard-container */
+.dashboard-container .sidebar[style] + .main-content,
+.dashboard-container > .sidebar ~ .main-content {
+    min-width: 0;
+}
+
+/* ===== Restrained Surface, Border & Elevation System ===== */
+.hero,
+.about-hero,
+.contact-hero,
+.login-hero,
+.courses-section,
+.about-section,
+.auth-card,
+.confirm-card,
+.dashboard-header,
+.dashboard-section,
+.content-card,
+.profile-card,
+.student-profile,
+.contact-form-container {
+    border-radius: var(--ac-r-lg);
+    border: 1px solid var(--ac-border);
+    box-shadow: var(--ac-shadow-md);
+}
+
+.card,
+.course-card,
+.stat-card,
+.info-card,
+.value-card,
+.teacher-card,
+.booking-card,
+.achievement-card,
+.table-container {
+    border-radius: var(--ac-r-md);
+    border: 1px solid var(--ac-border);
+    box-shadow: var(--ac-shadow-sm);
+    transition: box-shadow var(--ac-ease), border-color var(--ac-ease), transform var(--ac-ease);
+}
+
+.card:hover,
+.course-card:hover,
+.stat-card:hover,
+.info-card:hover,
+.value-card:hover,
+.teacher-card:hover,
+.booking-card:hover,
+.achievement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ac-shadow-md);
+    border-color: rgba(139, 53, 232, 0.32);
+}
+
+/* Calm down unnecessary continuous floating & 3D tilt effects */
+.hero-image,
+.hero-icon,
+.course-image {
+    animation: none !important;
+}
+
+.course-image img:hover {
+    transform: scale(1.015);
+}
+
+/* ===== Buttons & Controls (no jumping every button on hover) ===== */
+.main-btn,
+.primary-btn,
+.booking-btn,
+.send-btn,
+.auth-btn,
+#confirmBtn,
+#nextStepBtn,
+.language-btn,
+#languageBtn {
+    border-radius: var(--ac-r-md);
+    transition: background var(--ac-ease), box-shadow var(--ac-ease), filter var(--ac-ease), transform var(--ac-ease);
+}
+
+.main-btn:hover,
+.primary-btn:hover,
+.booking-btn:hover,
+.send-btn:hover,
+.auth-btn:hover,
+#confirmBtn:hover,
+#nextStepBtn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(139, 53, 232, 0.24);
+}
+
+.sidebar-btn-secondary {
+    margin-top: 8px;
+}
+
+#logoutBtn.sidebar-btn-secondary:not(.language-btn) {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--ac-r-md);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background var(--ac-ease), border-color var(--ac-ease);
+}
+
+#logoutBtn.sidebar-btn-secondary:not(.language-btn):hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+/* ===== Form Inputs & Focus ===== */
+input,
+select,
+textarea {
+    max-width: 100%;
+    border-radius: var(--ac-r-sm);
+    transition: border-color var(--ac-ease), box-shadow var(--ac-ease);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--ac-primary);
+    box-shadow: 0 0 0 3px rgba(139, 53, 232, 0.14);
+}
+
+/* ===== Status Pills & Tables ===== */
+.status,
+.pending,
+.completed,
+.cancelled {
+    border-radius: var(--ac-r-pill);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    min-width: 560px;
+}
+
+/* ===== Admin Inline Teacher Form (moved from HTML inline styles) ===== */
+.inline-add-teacher-card {
+    margin-bottom: 18px;
+    padding: 16px;
+}
+
+.inline-add-teacher-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    align-items: end;
+}
+
+.inline-add-teacher-form input {
+    padding: 10px 12px;
+    border: 1px solid var(--ac-border);
+    border-radius: var(--ac-r-sm);
+    background: #fcfaff;
+    color: var(--ac-ink);
+    font-size: 0.9rem;
+}
+
+.inline-add-teacher-form .small-btn {
+    padding: 10px 18px;
+    margin: 0;
+    background: var(--ac-primary);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--ac-r-sm);
+    cursor: pointer;
+    transition: background var(--ac-ease), transform var(--ac-ease);
+}
+
+.inline-add-teacher-form .small-btn:hover {
+    background: #6d28d9;
+    transform: translateY(-1px);
+}
+
+.inline-form-msg {
+    margin-top: 8px;
+    font-size: 0.875rem;
+}
+
+.booking-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.empty-state-msg {
+    padding: 12px;
+    color: var(--ac-muted);
+}
+
+.auth-login-prompt {
+    color: #92400e;
+    padding: 14px 16px;
+    background: #fef3c7;
+    border-radius: var(--ac-r-md);
+}
+
+.auth-login-prompt a {
+    font-weight: 700;
+    text-decoration: underline;
+    color: inherit;
+}
+
+/* ===== Media & Selection ===== */
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: rgba(139, 53, 232, 0.2);
+    color: var(--ac-ink);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        z-index: 10;
+    }
+
+    .sidebar nav,
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+    }
+
+    .language-btn,
+    #languageBtn {
+        margin-top: 14px;
+    }
+
+    .main-content,
+    .booking-container,
+    body:not(:has(.dashboard-container)) .sidebar ~ .main-content,
+    .booking-layout .booking-container,
+    html[dir="rtl"] .main-content,
+    html[dir="ltr"] .main-content,
+    html[dir="rtl"] .booking-container,
+    html[dir="ltr"] .booking-container {
+        width: 100%;
+        margin-inline-start: 0;
+        margin-inline-end: 0;
+        padding: 24px;
+    }
+
+    .stats-container,
+    .stats,
+    .courses-grid,
+    .course-grid,
+    .teachers-grid,
+    .values-grid,
+    .achievements-grid,
+    .cards,
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero,
+    .about-hero,
+    .contact-hero,
+    .login-hero {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content,
+    .booking-container,
+    .details-container,
+    .confirm-container {
+        padding: var(--ac-pad-mobile);
+    }
+
+    .stats-container,
+    .stats,
+    .courses-grid,
+    .course-grid,
+    .teachers-grid,
+    .values-grid,
+    .achievements-grid,
+    .cards,
+    .form-grid,
+    .contact-container,
+    .about-hero,
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero,
+    .about-hero,
+    .contact-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image,
+    .about-image,
+    .course-image {
+        width: 100%;
+    }
+
+    .section-heading,
+    .dashboard-header,
+    .page-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .auth-card,
+    .confirm-card,
+    .contact-form-container {
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

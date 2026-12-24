@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtClass | Courses</title>
+    <link rel="stylesheet" href="art.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2 class="logo">ArtClass<span>.</span></h2>
+        <nav>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="courses.html" class="active" data-i18n="courses">Courses</a>
+            <a href="booking.html" data-i18n="booking">Booking</a>
+            <a href="my-bookings.html" data-i18n="myBookings">My Bookings</a>
+            <a href="about.html" data-i18n="about">About Us</a>
+            <a href="contact.html" data-i18n="contact">Contact Us</a>
+            <a href="login.html" data-i18n="login">Login / Register</a>
+        </nav>
+        <button id="languageBtn" class="language-btn">
+            🌐 <span id="languageText">AR | EN</span>
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <section class="courses-section">
+            <div class="section-heading">
+                <h1 data-i18n="coursesTitle">Explore Our Courses</h1>
+                <p data-i18n="coursesDescription">
+                    Choose your favorite art style and start creating!
+                </p>
+            </div>
+
+            <div class="course-grid">
+
+                <div class="course-card">
+                    <div class="course-icon">✏️</div>
+                    <h2 data-i18n="pencil">Pencil Drawing</h2>
+                    <p data-i18n="pencilDesc">
+                        Learn sketching and pencil shading techniques.
+                    </p>
+                    <p class="course-price">
+                        <span data-i18n="priceLabel">Price:</span>
+                        <strong>900 EGP</strong>
+                    </p>
+                    <button onclick="goToCourseDetails('pencil')" data-i18n="exploreCourse">
+                        Explore Course
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🎨</div>
+                    <h2 data-i18n="watercolor">Watercolor</h2>
+                    <p data-i18n="watercolorDesc">
+                        Discover the beauty of watercolor painting.
+                    </p>
+                    <p class="course-price">
+                        <span data-i18n="priceLabel">Price:</span>
+                        <strong>1000 EGP</strong>
+                    </p>
+                    <button onclick="goToCourseDetails('watercolor')" data-i18n="exploreCourse">
+                        Explore Course
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🖌️</div>
+                    <h2 data-i18n="oil">Oil Painting</h2>
+                    <p data-i18n="oilDesc">
+                        Learn traditional oil painting techniques.
+                    </p>
+                    <p class="course-price">
+                        <span data-i18n="priceLabel">Price:</span>
+                        <strong>1400 EGP</strong>
+                    </p>
+                    <button onclick="goToCourseDetails('oil')" data-i18n="exploreCourse">
+                        Explore Course
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🌈</div>
+                    <h2 data-i18n="acrylic">Acrylic Painting</h2>
+                    <p data-i18n="acrylicDesc">
+                        Create colorful paintings using acrylic colors.
+                    </p>
+                    <p class="course-price">
+                        <span data-i18n="priceLabel">Price:</span>
+                        <strong>1100 EGP</strong>
+                    </p>
+                    <button onclick="goToCourseDetails('acrylic')" data-i18n="exploreCourse">
+                        Explore Course
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🌸</div>
+                    <h2 data-i18n="anime">Anime Drawing</h2>
+                    <p data-i18n="animeDesc">
+                        Learn how to draw anime characters.
+                    </p>
+                    <p class="course-price">
+                        <span data-i18n="priceLabel">Price:</span>
+                        <strong>1000 EGP</strong>
+                    </p>
+                    <button onclick="goToCourseDetails('anime')" data-i18n="exploreCourse">
+                        Explore Course
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">💻</div>
+                    <h2 data-i18n="digital">Digital Art</h2>
+                    <p data-i18n="digitalDesc">
+                        Start creating amazing digital artwork.
+                    </p>
+                    <p class="course-price">
+                        <span data-i18n="priceLabel">Price:</span>
+                        <strong>1200 EGP</strong>
+                    </p>
+                    <button onclick="goToCourseDetails('digital')" data-i18n="exploreCourse">
+                        Explore Course
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p data-i18n="footer">
+                © 2026 ArtClass. All Rights Reserved.
+            </p>
+        </footer>
+    </main>
+
+    <script src="art.js"></script>
+</body>
+</html>

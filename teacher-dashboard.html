@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtClass | Teacher Dashboard</title>
+    <link rel="stylesheet" href="teacher-dashboard.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2 class="logo">ArtClass<span>.</span></h2>
+
+        <nav>
+            <a href="#dashboard" class="active" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a>
+            <a href="#schedule" data-en="My Schedule" data-ar="جدولي">My Schedule</a>
+            <a href="#students" data-en="My Students" data-ar="طلابي">My Students</a>
+            <a href="#tasks" data-en="My Tasks" data-ar="تكليفاتي">My Tasks</a>
+            <a href="#submissions" data-en="Student Submissions" data-ar="تسليمات الطلاب">Student Submissions</a>
+            <a href="#profile" data-en="My Profile" data-ar="ملفي الشخصي">My Profile</a>
+        </nav>
+
+        <button id="languageBtn">🌐 AR | EN</button>
+        <button id="logoutBtn" type="button" class="sidebar-btn-secondary">🚪 Logout</button>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="hero">
+            <div>
+                <p data-en="WELCOME BACK" data-ar="مرحباً بعودتك">WELCOME BACK</p>
+                <h1 data-en="Teacher Dashboard" data-ar="لوحة تحكم المدرس">Teacher Dashboard</h1>
+                <p data-en="Manage your classes, tasks and student work."
+                   data-ar="قم بإدارة حصصك وتكليفاتك وأعمال الطلاب.">
+                   Manage your classes, tasks and student work.
+                </p>
+            </div>
+            <div class="hero-icon">🎨</div>
+        </header>
+
+        <section class="profile-card" id="profile">
+            <div class="avatar">👨‍🏫</div>
+            <div>
+                <h2 id="teacherName">Teacher</h2>
+                <p data-en="ArtClass Teacher" data-ar="مدرس في ArtClass">ArtClass Teacher</p>
+                <span class="status" data-en="Active" data-ar="نشط">Active</span>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>📚</span>
+                <p data-en="My Students" data-ar="طلابي">My Students</p>
+                <h2 id="studentCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>📝</span>
+                <p data-en="Tasks Created" data-ar="التكليفات المنشأة">Tasks Created</p>
+                <h2 id="taskCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>📤</span>
+                <p data-en="Submissions" data-ar="التسليمات">Submissions</p>
+                <h2 id="submissionCount">0</h2>
+            </div>
+        </section>
+
+        <section class="content-card" id="schedule">
+            <h2 data-en="Today's Schedule" data-ar="جدول اليوم">Today's Schedule</h2>
+            <p data-en="Your upcoming lessons will appear here."
+               data-ar="ستظهر حصصك القادمة هنا.">
+               Your upcoming lessons will appear here.
+            </p>
+        </section>
+
+        <section class="content-card" id="students">
+            <h2 data-en="My Students" data-ar="طلابي">My Students</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th data-en="Student" data-ar="الطالب">Student</th>
+                        <th data-en="Course" data-ar="الكورس">Course</th>
+                        <th data-en="Status" data-ar="الحالة">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTable">
+                    <tr>
+                        <td colspan="3" data-en="No student data available yet."
+                            data-ar="لا توجد بيانات للطلاب حتى الآن.">
+                            No student data available yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-card" id="tasks">
+            <h2 data-en="Create a New Task" data-ar="إنشاء تكليف جديد">Create a New Task</h2>
+
+            <form id="taskForm" class="task-form">
+
+                <label>
+                    <span data-en="Task Title" data-ar="عنوان التكليف">Task Title</span>
+                    <input type="text" id="taskTitle"
+                        placeholder="Enter task title"
+                        data-placeholder-en="Enter task title"
+                        data-placeholder-ar="أدخل عنوان التكليف"
+                        required>
+                </label>
+
+                <label>
+                    <span data-en="Course" data-ar="الكورس">Course</span>
+                    <select id="taskCourse" required>
+                        <option value="" data-en="Select Course" data-ar="اختر الكورس">Select Course</option>
+                        <option value="Pencil Drawing" data-en="Pencil Drawing" data-ar="الرسم بالقلم الرصاص">Pencil Drawing</option>
+                        <option value="Watercolor" data-en="Watercolor" data-ar="الألوان المائية">Watercolor</option>
+                        <option value="Oil Painting" data-en="Oil Painting" data-ar="الرسم بالألوان الزيتية">Oil Painting</option>
+                        <option value="Acrylic Painting" data-en="Acrylic Painting" data-ar="الرسم بالأكريليك">Acrylic Painting</option>
+                        <option value="Anime Drawing" data-en="Anime Drawing" data-ar="رسم الأنمي">Anime Drawing</option>
+                        <option value="Digital Art" data-en="Digital Art" data-ar="الرسم الرقمي">Digital Art</option>
+                    </select>
+                </label>
+
+                <label class="full">
+                    <span data-en="Instructions" data-ar="التعليمات">Instructions</span>
+                    <textarea id="taskInstructions"
+                        placeholder="Write task instructions..."
+                        data-placeholder-en="Write task instructions..."
+                        data-placeholder-ar="اكتب تعليمات التكليف..."
+                        required></textarea>
+                </label>
+
+                <label>
+                    <span data-en="Due Date" data-ar="تاريخ التسليم">Due Date</span>
+                    <input type="date" id="taskDueDate" required>
+                </label>
+
+                <button type="submit" class="primary-btn"
+                    data-en="Publish Task" data-ar="نشر التكليف">
+                    Publish Task
+                </button>
+
+            </form>
+
+            <p id="taskMessage"></p>
+        </section>
+
+        <section class="content-card">
+            <h2 data-en="Published Tasks" data-ar="التكليفات المنشورة">Published Tasks</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th data-en="Task" data-ar="التكليف">Task</th>
+                        <th data-en="Course" data-ar="الكورس">Course</th>
+                        <th data-en="Instructions" data-ar="التعليمات">Instructions</th>
+                        <th data-en="Due Date" data-ar="تاريخ التسليم">Due Date</th>
+                        <th data-en="Action" data-ar="الإجراء">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tasksTable">
+                    <tr>
+                        <td colspan="5" data-en="No tasks created yet."
+                            data-ar="لم يتم إنشاء تكليفات حتى الآن.">
+                            No tasks created yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-card" id="submissions">
+            <h2 data-en="Student Submissions" data-ar="تسليمات الطلاب">Student Submissions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th data-en="Student" data-ar="الطالب">Student</th>
+                        <th data-en="Task" data-ar="التكليف">Task</th>
+                        <th data-en="File" data-ar="الملف">File</th>
+                        <th data-en="Date" data-ar="التاريخ">Date</th>
+                        <th data-en="Status" data-ar="الحالة">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="submissionsTable">
+                    <tr>
+                        <td colspan="5" data-en="No submissions yet."
+                            data-ar="لا توجد تسليمات حتى الآن.">
+                            No submissions yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            © 2026 ArtClass. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+
+<script src="teacher-dashboard.js"></script>
+</body>
+</html>

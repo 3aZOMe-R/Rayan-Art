@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtClass | About & Contact</title>
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">ArtClass<span>.</span></h2>
+
+        <nav>
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="courses.html" data-i18n="courses">Courses</a>
+            <a href="booking.html" data-i18n="booking">Booking</a>
+            <a href="my-bookings.html" data-i18n="myBookings">My Bookings</a>
+            <a href="about.html" class="active" data-i18n="aboutContact">About &amp; Contact</a>
+            <a href="login.html" data-i18n="login">Login / Register</a>
+        </nav>
+
+        <button id="languageBtn" class="language-btn" type="button">
+            🌐 <span id="languageText">AR | EN</span>
+        </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- About Hero -->
+        <section class="about-hero">
+            <div class="hero-text">
+                <p class="small-title" data-i18n="smallTitle">GET TO KNOW US</p>
+                <h1 data-i18n="heading">About ArtClass</h1>
+                <p data-i18n="intro">
+                    A creative space where art meets passion. Learn, explore, and express yourself through art.
+                </p>
+            </div>
+            <div class="hero-image">🎨</div>
+        </section>
+
+        <!-- Who We Are -->
+        <section class="about-section">
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=80"
+                    alt="Art materials and painting"
+                >
+            </div>
+
+            <div class="about-text">
+                <p class="section-label" data-i18n="whoLabel">OUR STORY</p>
+                <h2 data-i18n="whoTitle">Who We Are</h2>
+                <p data-i18n="whoText">
+                    ArtClass is an online platform that helps people discover their artistic talents and learn different art techniques in a fun and creative environment.
+                </p>
+            </div>
+        </section>
+
+        <!-- Mission, Vision and Goal -->
+        <section class="values-section">
+            <div class="section-heading">
+                <p class="section-label" data-i18n="valuesLabel">WHAT DRIVES US</p>
+                <h2 data-i18n="valuesTitle">Our Values</h2>
+            </div>
+
+            <div class="values-grid">
+                <article class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3 data-i18n="missionTitle">Our Mission</h3>
+                    <p data-i18n="missionText">
+                        Our mission is to make learning art easy, enjoyable, and accessible to everyone.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3 data-i18n="visionTitle">Our Vision</h3>
+                    <p data-i18n="visionText">
+                        We aim to build a creative community where everyone can develop their skills and express their imagination.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div class="value-icon">🖌️</div>
+                    <h3 data-i18n="goalTitle">Our Goal</h3>
+                    <p data-i18n="goalText">
+                        We provide different art courses and learning opportunities for beginners and experienced artists.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Hero -->
+        <section class="contact-hero" id="contact">
+            <div class="hero-text">
+                <p class="small-title" data-i18n="contactWelcome">GET IN TOUCH</p>
+                <h2 data-i18n="contactTitle">Contact Us</h2>
+                <p data-i18n="contactDescription">
+                    We'd love to hear from you! Send us a message and we'll get back to you soon.
+                </p>
+            </div>
+            <div class="hero-image">✉️</div>
+        </section>
+
+        <!-- Contact Information and Form -->
+        <section class="contact-container">
+
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <div>
+                        <h3 data-i18n="phoneTitle">Phone Support</h3>
+                        <p data-i18n="phoneText">Contact number will be added soon</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <div>
+                        <h3 data-i18n="emailTitle">Email Support</h3>
+                        <p data-i18n="emailText">Email address will be added soon</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <h3 data-i18n="locationTitle">Our Platform</h3>
+                        <p data-i18n="locationText">Learn and create with ArtClass online.</p>
+                    </div>
+                </div>
+
+                <div class="creative-message">
+                    <h2 data-i18n="creativeMessage">Let's Create Together!</h2>
+                    <span>🎨 ♡</span>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <h2 data-i18n="formTitle">✈️ Send Us a Message</h2>
+
+                <form id="contactForm">
+                    <input
+                        type="text"
+                        id="contactName"
+                        placeholder="Your Name"
+                        data-i18n-placeholder="namePlaceholder"
+                        required
+                    >
+
+                    <textarea
+                        id="contactMessage"
+                        placeholder="Your Message..."
+                        data-i18n-placeholder="messagePlaceholder"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="send-btn" data-i18n="sendMessage">
+                        ✈️ Send Message
+                    </button>
+                </form>
+
+                <p id="formMessage" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p data-i18n="footer">© 2026 ArtClass. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <script src="about.js"></script>
+</body>
+</html>

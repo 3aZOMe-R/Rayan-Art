@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtClass | Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">ArtClass<span>.</span></div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active" data-section="overview">
+                <span>📊</span><span>Dashboard</span>
+            </a>
+            <a href="#students" class="nav-link" data-section="students">
+                <span>🎓</span><span>Students</span>
+            </a>
+            <a href="#teachers" class="nav-link" data-section="teachers">
+                <span>👨‍🏫</span><span>Teachers</span>
+            </a>
+            <a href="#courses" class="nav-link" data-section="courses">
+                <span>🎨</span><span>Courses</span>
+            </a>
+            <a href="#bookings" class="nav-link" data-section="bookings">
+                <span>📅</span><span>Bookings</span>
+            </a>
+            <a href="#messages" class="nav-link" data-section="messages">
+                <span>✉️</span><span>Messages</span>
+            </a>
+            <a href="#reports" class="nav-link" data-section="reports">
+                <span>📈</span><span>Reports</span>
+            </a>
+            <a href="my-bookings.html" class="nav-link">
+    <span>📚</span>
+    <span>View Bookings</span>
+</a>
+        </nav>
+
+        <button class="language-btn" id="languageBtn">🌐 AR | EN</button>
+        <button class="language-btn sidebar-btn-secondary" id="logoutBtn" type="button">🚪 Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header" id="overview">
+            <div>
+                <p class="welcome-small" id="welcomeText">WELCOME BACK</p>
+                <h1 id="dashboardTitle">Admin Dashboard</h1>
+                <p>Manage your ArtClass platform from one place.</p>
+                <span class="role-label" id="roleLabel">ADMIN</span>
+            </div>
+            <div class="header-icon">🛡️</div>
+        </header>
+
+        <section class="stats-container" data-permission="overview">
+
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🏫</div>
+                <div>
+                    <p>Total Teachers</p>
+                    <h2 id="totalTeachers">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎨</div>
+                <div>
+                    <p>Total Courses</p>
+                    <h2 id="totalCourses">6</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div>
+                    <p>Total Bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section" id="students" data-permission="students">
+            <div class="section-heading">
+                <h3>Students Management</h3>
+                <span>Manage student accounts</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Email</th>
+                            <th>Courses</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="teachers" data-permission="teachers">
+            <div class="section-heading">
+                <h3>Teachers Management</h3>
+                <span>Manage teaching staff</span>
+            </div>
+
+            <div class="table-container inline-add-teacher-card">
+                <form id="addTeacherForm" class="inline-add-teacher-form">
+                    <input type="text" id="teacherNameInput" placeholder="Full Name" required>
+                    <input type="email" id="teacherEmailInput" placeholder="Email" required>
+                    <input type="text" id="teacherSpecInput" placeholder="Specialization">
+                    <input type="password" id="teacherPasswordInput" placeholder="Password (min 8)" minlength="8" required>
+                    <button type="submit" class="small-btn">Add Teacher</button>
+                </form>
+                <p id="addTeacherMessage" class="inline-form-msg"></p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teachersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="courses" data-permission="courses">
+            <div class="section-heading">
+                <h3>Courses Management</h3>
+                <span>Available courses</span>
+            </div>
+
+            <div id="coursesGrid" class="courses-grid"></div>
+        </section>
+
+        <section class="dashboard-section" id="bookings" data-permission="bookings">
+            <div class="section-heading">
+                <h3>Bookings Management</h3>
+                <span>View and manage all student bookings</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Teacher</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="messages" data-permission="messages">
+            <div class="section-heading">
+                <h3>Messages Management</h3>
+                <span>Messages received from Contact Us</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sender</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="messagesTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="reports" data-permission="reports">
+            <div class="section-heading">
+                <h3>Platform Overview</h3>
+                <span>General administration</span>
+            </div>
+
+            <p class="report-text" id="reportText">
+                Welcome to ArtClass Administration.
+                Here you can monitor students, teachers,
+                courses, bookings and messages.
+            </p>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 ArtClass. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+
+<script src="admin-dashboard.js"></script>
+</body>
+</html>

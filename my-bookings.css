@@ -1,0 +1,380 @@
+
+/* =====================================
+   ArtClass - My Bookings
+   Clean Purple Dashboard Theme
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+:root {
+    --primary: #8b35e8;
+    --primary-dark: #35106f;
+    --primary-light: #f0e5ff;
+    --background: #eadcff;
+    --white: #ffffff;
+    --text: #291750;
+    --muted: #5b4d70;
+    --border: #e3d5f5;
+}
+
+/* ===== Body ===== */
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #35106f,
+        #7135b8,
+        #a56be0
+    );
+    color: var(--text);
+}
+
+/* ===== Main Layout ===== */
+
+.bookings-layout {
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ===== Sidebar ===== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 230px;
+    height: 100vh;
+    padding: 28px 18px;
+    background: #190b43;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    border-left: 1px solid rgba(255,255,255,0.15);
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #a56be0;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 12px 16px;
+    color: #e9dcff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.sidebar nav a:hover {
+    background: rgba(139, 53, 232, 0.3);
+    color: white;
+    transform: translateX(-3px);
+}
+
+.sidebar nav a.active {
+    background: linear-gradient(
+        135deg,
+        #a34bf0,
+        #7135d1
+    );
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 53, 232, 0.3);
+}
+
+/* ===== Admin Link ===== */
+
+.sidebar nav .admin-link {
+    background: rgba(139, 53, 232, 0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar nav .admin-link:hover {
+    background: #a56be0;
+    color: white;
+}
+
+/* ===== Language Button ===== */
+
+.language-btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #a56be0;
+    border-radius: 11px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.language-btn:hover {
+    background: #8b35e8;
+}
+
+/* ===== Main Content ===== */
+
+.main-content {
+    margin-right: 230px;
+    padding: 35px 40px;
+    min-height: 100vh;
+}
+
+/* ===== Header ===== */
+
+.main-content header {
+    margin-bottom: 25px;
+    text-align: right;
+}
+
+.main-content header h1 {
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.main-content header p {
+    color: #eee3ff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== Bookings Container ===== */
+
+.bookings-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: 100%;
+}
+
+/* ===== Booking Card ===== */
+
+.booking-card {
+    width: 100%;
+    max-width: 950px;
+    margin-left: auto;
+    padding: 23px 26px;
+    background: #ffffff;
+    border-radius: 17px;
+    border-right: 5px solid var(--primary);
+    box-shadow: 0 8px 25px rgba(25, 11, 67, 0.15);
+    text-align: right;
+    transition: 0.3s ease;
+}
+
+.booking-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(25, 11, 67, 0.22);
+}
+
+/* ===== Booking Number ===== */
+
+.booking-card > p:first-child {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* ===== Course Title ===== */
+
+.booking-card h3 {
+    color: var(--primary-dark);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+/* ===== Booking Details ===== */
+
+.booking-card > p {
+    color: #625873;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+/* ===== Payment Receipt ===== */
+
+.booking-proof {
+    margin-top: 14px;
+    padding: 15px;
+    background: #f7f1ff;
+    border: 1px solid #ddc9f8;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.booking-proof:hover {
+    background: #f0e5ff;
+}
+
+.booking-proof h4 {
+    color: var(--primary-dark);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.booking-proof-image {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    max-height: 280px;
+    object-fit: contain;
+    background: white;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 8px;
+}
+
+.booking-proof p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* ===== Delete Button ===== */
+
+.delete-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #992d22;
+    transform: translateY(-1px);
+}
+
+/* ===== Empty Message ===== */
+
+.empty-message {
+    display: none;
+    width: fit-content;
+    margin: 45px auto;
+    padding: 18px 25px;
+    background: white;
+    color: var(--primary-dark);
+    border-radius: 12px;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ===== RTL Support ===== */
+
+html[dir="rtl"] .sidebar {
+    right: 0;
+    left: auto;
+}
+
+html[dir="rtl"] .main-content {
+    margin-right: 230px;
+    margin-left: 0;
+}
+
+html[dir="ltr"] .sidebar {
+    right: auto;
+    left: 0;
+}
+
+html[dir="ltr"] .main-content {
+    margin-left: 230px;
+    margin-right: 0;
+}
+
+html[dir="ltr"] .main-content header,
+html[dir="ltr"] .booking-card {
+    text-align: left;
+}
+
+html[dir="ltr"] .booking-card {
+    border-right: none;
+    border-left: 5px solid var(--primary);
+    margin-right: auto;
+    margin-left: 0;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .booking-card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 180px;
+        padding: 20px 12px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .main-content {
+        margin-right: 180px;
+        padding: 20px 14px;
+    }
+
+    html[dir="ltr"] .main-content {
+        margin-left: 180px;
+        margin-right: 0;
+    }
+
+    .main-content header h1 {
+        font-size: 23px;
+    }
+
+    .booking-card {
+        padding: 18px;
+    }
+
+    .booking-card h3 {
+        font-size: 18px;
+    }
+
+    .booking-card > p {
+        font-size: 13px;
+    }
+}

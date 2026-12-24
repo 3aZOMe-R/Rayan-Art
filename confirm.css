@@ -1,0 +1,399 @@
+
+/* =====================================
+   ArtClass - Confirm Booking
+   Purple Theme
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+:root {
+    --primary: #8b35e8;
+    --primary-dark: #35106f;
+    --primary-light: #f0e5ff;
+    --background: #eadcff;
+    --white: #ffffff;
+    --text: #291750;
+    --muted: #5b4d70;
+    --border: #e3d5f5;
+}
+
+/* ===== Page Background ===== */
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #35106f,
+        #7135b8,
+        #a56be0
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    color: var(--text);
+}
+
+/* ===== Main Container ===== */
+
+.confirm-container {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* ===== Main Card ===== */
+
+.confirm-card {
+    position: relative;
+    background: var(--white);
+    width: 100%;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(25, 11, 67, 0.3);
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Language Button ===== */
+
+#languageBtn {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 25px;
+    padding: 10px 17px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#languageBtn:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* ===== Page Heading ===== */
+
+#pageTitle {
+    color: var(--primary-dark);
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#pageDescription {
+    color: var(--muted);
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* ===== Booking Summary ===== */
+
+.booking-summary {
+    background: linear-gradient(
+        135deg,
+        #f5edff,
+        #eadcff
+    );
+    border: 1px solid #d9c2ff;
+    border-left: 5px solid var(--primary);
+    padding: 23px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.booking-summary h2 {
+    color: var(--primary-dark);
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.booking-summary p {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.booking-summary p:last-child {
+    margin-bottom: 0;
+}
+
+.booking-summary strong {
+    color: var(--primary-dark);
+}
+
+#courseName,
+#coursePrice {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ===== Form ===== */
+
+#confirmForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#confirmForm > label {
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+/* ===== Inputs & Select ===== */
+
+#confirmForm > input,
+#confirmForm > select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #fcfaff;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#confirmForm > input:focus,
+#confirmForm > select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139, 53, 232, 0.13);
+    background: var(--white);
+}
+
+#confirmForm input::placeholder {
+    color: #a99bb9;
+}
+
+/* ===== Payment Details ===== */
+
+.payment-details {
+    background: #f7f1ff;
+    border: 1px solid #ddc9f8;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 12px 0;
+    animation: appear 0.3s ease;
+}
+
+.payment-details h3 {
+    color: var(--primary-dark);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.payment-details p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Keep hidden payment sections hidden */
+
+#bankDetails[hidden],
+#walletDetails[hidden] {
+    display: none !important;
+}
+
+/* ===== Receipt Upload ===== */
+
+#proofLabel {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 18px 0 10px;
+}
+
+#paymentProof {
+    width: 100%;
+    padding: 12px;
+    background: var(--white);
+    border: 1px dashed var(--primary);
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--text);
+    transition: 0.2s ease;
+}
+
+#proofHint {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* ===== Payment Date ===== */
+
+#paymentDate {
+    cursor: not-allowed;
+    background: #f3eef9 !important;
+    color: var(--muted);
+}
+
+/* ===== Confirm Button ===== */
+
+#confirmBtn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 22px;
+    background: linear-gradient(
+        135deg,
+        #8b35e8,
+        #5426a8
+    );
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 7px 18px rgba(139, 53, 232, 0.25);
+}
+
+#confirmBtn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(53, 16, 111, 0.3);
+}
+
+#confirmBtn:active {
+    transform: scale(0.98);
+}
+
+/* ===== Message ===== */
+
+#message {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* ===== RTL Support ===== */
+
+html[dir="rtl"] #languageBtn {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .booking-summary {
+    border-left: 1px solid #d9c2ff;
+    border-right: 5px solid var(--primary);
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px 12px;
+        align-items: flex-start;
+    }
+
+    .confirm-card {
+        padding: 25px 18px;
+        border-radius: 18px;
+    }
+
+    #pageTitle {
+        font-size: 25px;
+    }
+
+    #pageDescription {
+        font-size: 13px;
+    }
+
+    .booking-summary {
+        padding: 18px;
+    }
+
+    #confirmBtn {
+        padding: 14px;
+    }
+}
+
+/* ===== Choose File Button ===== */
+
+#paymentProof::file-selector-button {
+    background: #8b35e8;
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: 0.3s ease;
+}
+
+#paymentProof::file-selector-button:hover {
+    background: #35106f;
+}
+
+/* ===== Upload Area Hover ===== */
+
+#paymentProof:hover {
+    background: #f0e5ff;
+    border-color: #7135b8;
+}
+
+/* ===== Payment Box Hover ===== */
+
+.payment-details {
+    transition: 0.3s ease;
+}
+
+.payment-details:hover {
+    background: #f0e5ff;
+    border-color: #b987ef;
+}
+.home-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #8b35e8;
+    background: #f0e5ff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.home-btn:hover {
+    background: #8b35e8;
+    color: white;
+    transform: translateY(-2px);
+}

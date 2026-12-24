@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details | ArtClass</title>
+    <link rel="stylesheet" href="course-details.css">
+    <link rel="stylesheet" href="artclass-ui-refresh.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="courses.html" class="logo">ArtClass</a>
+
+        <nav class="nav-actions">
+           <a href="courses.html" id="backLink" class="back-link">Back to Courses</a>
+            <button id="languageBtn" type="button">العربية</button>
+        </nav>
+    </header>
+
+    <main class="details-container">
+
+        <div class="course-image">
+            <img id="courseImage" src="" alt="Course image">
+        </div>
+
+        <section class="course-info">
+
+            <span class="course-label" id="courseLevel"></span>
+
+            <h1 id="courseTitle">Course Title</h1>
+
+            <p class="description" id="courseDescription"></p>
+
+            <div class="course-meta">
+                <div>
+                    <strong id="durationLabel">Duration</strong>
+                    <p id="courseDuration"></p>
+                </div>
+
+                <div>
+                    <strong id="priceLabel">Price</strong>
+                    <p id="coursePrice"></p>
+                </div>
+            </div>
+
+            <h2 id="learnTitle">What You Will Learn</h2>
+            <ul id="courseLearning"></ul>
+
+            <h2 id="contentTitle">Course Content</h2>
+            <ul id="courseContent"></ul>
+
+         
+<button id="bookingBtn" class="booking-btn" type="button">
+    Book Now
+</button>
+
+
+        </section>
+
+    </main>
+
+    <script src="course-details.js"></script>
+</body>
+</html>
